@@ -3,7 +3,10 @@ import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-zinc-50">
+    <section
+      id="about"
+      className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-900"
+    >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-32 -top-32 size-96 rounded-full bg-blue-100/60 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-0 size-96 rounded-full bg-violet-100/50 blur-3xl" />
@@ -16,11 +19,11 @@ export function HeroSection() {
             University Management System
           </div>
 
-          <h1 className="max-w-2xl text-4xl leading-[1.7] font-extrabold tracking-tight text-zinc-950 md:text-5xl">
+          <h1 className="max-w-2xl text-4xl leading-[1.7] font-extrabold tracking-tight text-zinc-950 dark:text-white md:text-5xl">
             یکپارچه‌سازی، از شناخت دقیق سرویس‌ها شروع می‌شود.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-9 text-zinc-600">
+          <p className="mt-6 max-w-xl text-lg leading-9 text-zinc-600 dark:text-zinc-300">
             اطلاعات فنی سرویس خود را ثبت کنید تا مسیر توسعه، استقرار و
             یکپارچه‌سازی سامانه مدیریت دانشگاه شفاف‌تر و هماهنگ‌تر پیش برود.
           </p>
@@ -31,38 +34,52 @@ export function HeroSection() {
               <ArrowLeft size={18} />
             </Button>
 
-            <div className="flex items-center gap-2 text-sm text-zinc-500">
+            <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
               <Clock3 size={17} />
               حدود ۱۰ دقیقه زمان
             </div>
           </div>
 
           {/* Statistics */}
-          <div className="mt-16 grid max-w-lg grid-cols-3 gap-6 border-t border-zinc-200 pt-8">
+          <div className="mt-16 grid max-w-lg grid-cols-3 gap-6 border-t border-zinc-200 dark:border-zinc-800 pt-8">
             <div>
-              <p className="text-3xl font-bold text-zinc-900">05</p>
-              <p className="mt-2 text-sm text-zinc-500">سرویس اصلی</p>
+              <p className="text-3xl font-bold text-zinc-900 dark:text-white">
+                07
+              </p>
+              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                سرویس اصلی
+              </p>
             </div>
 
             <div>
-              <p className="text-3xl font-bold text-zinc-900">01</p>
-              <p className="mt-2 text-sm text-zinc-500">فرایند ثبت اطلاعات</p>
+              <p className="text-3xl font-bold text-zinc-900 dark:text-white">
+                01
+              </p>
+              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                فرایند ثبت اطلاعات
+              </p>
             </div>
 
             <div>
-              <p className="text-3xl font-bold text-zinc-900">API</p>
-              <p className="mt-2 text-sm text-zinc-500">یکپارچه‌سازی متمرکز</p>
+              <p className="text-3xl font-bold text-zinc-900 dark:text-white">
+                API
+              </p>
+              <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                یکپارچه‌سازی متمرکز
+              </p>
             </div>
           </div>
         </div>
 
         {/* Visual */}
         <div className="relative hidden lg:block">
-          <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl shadow-zinc-200/50">
+          <div className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-8 shadow-xl shadow-zinc-200/50">
             <div className="flex items-center justify-between border-b border-zinc-100 pb-6">
               <div>
-                <p className="font-bold text-zinc-900">Architecture Overview</p>
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="font-bold text-zinc-900 dark:text-white">
+                  Architecture Overview
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                   University Management System
                 </p>
               </div>
@@ -86,7 +103,7 @@ export function HeroSection() {
               ].map((service) => (
                 <div
                   key={service}
-                  className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-center text-xs font-medium text-zinc-700"
+                  className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900  p-4 text-center text-xs font-medium text-zinc-700 dark:text-zinc-200"
                 >
                   {service}
                 </div>
@@ -99,9 +116,13 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="absolute -bottom-5 -left-5 rounded-2xl border border-zinc-200 bg-white px-5 py-4 shadow-lg">
-            <p className="text-xs text-zinc-500">Integration</p>
-            <p className="mt-1 font-bold text-zinc-900">5 Connected Services</p>
+          <div className="absolute -bottom-5 -left-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-5 py-4 shadow-lg">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Integration
+            </p>
+            <p className="mt-1 font-bold text-zinc-900 dark:text-white">
+              7 Connected Services
+            </p>
           </div>
         </div>
       </div>
