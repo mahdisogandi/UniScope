@@ -1,17 +1,31 @@
 import { useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import { useEffect } from "react";
+import { testSupabaseConnection } from "@/lib/test-supabase";
 
 import { SiteHeader } from "@/components/shared/site-header";
 import { HeroSection } from "@/features/landing/components/hero-section";
 import { ServicesSection } from "@/features/landing/components/services-section";
 import { ProcessSection } from "@/features/landing/components/process-section";
 import { CtaSection } from "@/features/landing/components/cta-section";
+import { LoginPage } from "@/features/authentication/pages/login-page";
+import { ProtectedRoute } from "@/features/authentication/components/protected-route";
+import { TeamPage } from "@/features/team-form/pages/team-page";
 
-function App() {
+function LandingPage() {
   const [isDark, setIsDark] = useState(false);
 
   const toggleTheme = () => {
     setIsDark((current) => !current);
   };
+  useEffect(() => {
+    testSupabaseConnection()
+      .then(() => console.log("Supabase connection successful!"))
+      .catch((error: unknown) =>
+        console.error("Supabase connection failed:", error),
+      );
+  }, []);
 
   return (
     <div className={isDark ? "dark" : ""} dir="rtl">
@@ -26,6 +40,24 @@ function App() {
         </main>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/team"
+        element={
+          <ProtectedRoute>
+            <TeamPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

@@ -1,5 +1,6 @@
 import { ArrowLeft, Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 export function CtaSection() {
   return (
@@ -33,13 +34,15 @@ export function CtaSection() {
 
           {/* Action */}
           <div className="mt-7 sm:mt-9">
-            <Button
-              size="lg"
-              className="h-11 w-full gap-3 bg-white px-6 text-sm text-zinc-900 hover:bg-zinc-200 sm:h-12 sm:w-auto sm:px-7 sm:text-base"
-            >
-              شروع ثبت اطلاعات
-              <ArrowLeft size={18} />
-            </Button>
+            <Link to="/login">
+              <Button
+                size="lg"
+                className="h-11 w-full gap-3 bg-white px-6 cursor-pointer text-sm text-zinc-900 hover:bg-zinc-200 sm:h-12 sm:w-auto sm:px-7 sm:text-base"
+              >
+                شروع ثبت اطلاعات
+                <ArrowLeft size={18} />
+              </Button>
+            </Link>
           </div>
 
           {/* Footer text */}
