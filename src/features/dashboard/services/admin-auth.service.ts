@@ -65,16 +65,4 @@ export const adminAuthService = {
       throw error;
     }
   },
-  async testDashboardAccess() {
-    const { data, error } = await supabase.functions.invoke("admin-dashboard", {
-      method: "GET",
-    });
-
-    if (error) {
-      console.error("Dashboard access test failed:", error);
-      return;
-    }
-
-    console.log("Dashboard access test:", data);
-  },
 };
