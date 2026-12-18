@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX service_submissions_submitted_by_key
+ON public.service_submissions (submitted_by);

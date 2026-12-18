@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supabase";
 
 import { TeamForm } from "../components/team-form";
+import { submitTeamForm } from "../services/team-submission.service";
+import type { TeamFormData } from "../types/team-form.types";
 
 type TeamLeadInfo = {
   name: string;
@@ -18,6 +20,7 @@ export function TeamPage() {
   const [teamLead, setTeamLead] = useState<TeamLeadInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [submissionMessage, setSubmissionMessage] = useState("");
+  const [submissionError, setSubmissionError] = useState("");
 
   useEffect(() => {
     let isMounted = true;
@@ -61,10 +64,27 @@ export function TeamPage() {
     navigate("/login", { replace: true });
   }
 
-  function handleFormSubmit() {
-    setSubmissionMessage(
-      "اعتبارسنجی فرم با موفقیت انجام شد. اتصال به پایگاه داده در مرحله بعد پیاده‌سازی می‌شود.",
-    );
+  async function handleFormSubmit(formData: TeamFormData) {
+    setSubmissionMessage("");
+    setSubmissionError("");
+
+    try {
+      const result = await submitTeamForm(formData);
+
+      setSubmissionMessage(
+        "اطلاعات فنی سرویس با موفقیت ذخیره شد. در صورت ارسال مجدد، اطلاعات قبلی به‌روزرسانی می‌شود.",
+      );
+
+      console.info("Submission saved:", result.submission.id);
+    } catch (error) {
+      console.error("Submission failed:", error);
+
+      setSubmissionError(
+        error instanceof Error
+          ? error.message
+          : "ذخیره اطلاعات با خطای غیرمنتظره مواجه شد.",
+      );
+    }
   }
 
   if (isLoading || !teamLead) {
@@ -108,7 +128,6 @@ export function TeamPage() {
       </header>
 
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8">
-        {/* Team Lead Information */}
         <section className="rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <p className="text-sm text-muted-foreground">خوش آمدید</p>
 
@@ -128,7 +147,6 @@ export function TeamPage() {
           </div>
         </section>
 
-        {/* Form Introduction */}
         <section className="space-y-2">
           <h2 className="text-2xl font-bold">فرم اطلاعات فنی سرویس</h2>
 
@@ -139,7 +157,6 @@ export function TeamPage() {
           </p>
         </section>
 
-        {/* Multi-step Form */}
         <section className="rounded-2xl border bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-8">
           <TeamForm onSubmit={handleFormSubmit} />
 
@@ -149,6 +166,15 @@ export function TeamPage() {
               className="mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-7 text-green-800 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300"
             >
               {submissionMessage}
+            </div>
+          )}
+
+          {submissionError && (
+            <div
+              role="alert"
+              className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+            >
+              {submissionError}
             </div>
           )}
         </section>

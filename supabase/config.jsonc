@@ -517,5 +517,11 @@
       "import_map": "./functions/team-lead-me/deno.json",
       "entrypoint": "./functions/team-lead-me/index.ts",
     },
+    "team-submission": {
+      "enabled": true,
+      "verify_jwt": true,
+      "import_map": "./functions/team-submission/deno.json",
+      "entrypoint": "./functions/team-submission/index.ts",
+    },
   },
 }

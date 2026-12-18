@@ -40,10 +40,17 @@ export function FormNavigation({
 
         <Button type="button" onClick={onNext} disabled={isSubmitting}>
           {isLastStep ? (
-            <>
-              ثبت نهایی
-              <Check className="size-4" />
-            </>
+            isSubmitting ? (
+              <>
+                در حال ذخیره...
+                <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              </>
+            ) : (
+              <>
+                ثبت نهایی
+                <Check className="size-4" />
+              </>
+            )
           ) : (
             <>
               مرحله بعد
