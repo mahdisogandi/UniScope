@@ -15,6 +15,7 @@ import { TeamPage } from "@/features/team-form/pages/team-page";
 
 import { AdminLoginPage } from "@/features/dashboard/pages/admin-login-page";
 import { AdminProtectedRoute } from "@/features/dashboard/components/admin-protected-route";
+import { AdminDashboardPage } from "@/features/dashboard/pages/admin-dashboard-page";
 
 function LandingPage() {
   const [isDark, setIsDark] = useState(false);
@@ -68,7 +69,7 @@ function App() {
         path="/admin"
         element={
           <AdminProtectedRoute>
-            <div dir="rtl">داشبورد مدیریت UniScope</div>
+            <AdminDashboardPage />
           </AdminProtectedRoute>
         }
       />

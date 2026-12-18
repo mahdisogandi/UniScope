@@ -529,5 +529,17 @@
       "import_map": "./functions/admin-provision/deno.json",
       "entrypoint": "./functions/admin-provision/index.ts",
     },
+    "admin-dashboard": {
+      "enabled": true,
+      "verify_jwt": true,
+      "import_map": "./functions/admin-dashboard/deno.json",
+      "entrypoint": "./functions/admin-dashboard/index.ts",
+    },
+    "admin-submissions": {
+      "enabled": true,
+      "verify_jwt": true,
+      "import_map": "./functions/admin-submissions/deno.json",
+      "entrypoint": "./functions/admin-submissions/index.ts",
+    },
   },
 }
