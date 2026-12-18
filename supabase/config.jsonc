@@ -523,5 +523,11 @@
       "import_map": "./functions/team-submission/deno.json",
       "entrypoint": "./functions/team-submission/index.ts",
     },
+    "admin-provision": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/admin-provision/deno.json",
+      "entrypoint": "./functions/admin-provision/index.ts",
+    },
   },
 }

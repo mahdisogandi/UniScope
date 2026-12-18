@@ -13,6 +13,9 @@ import { LoginPage } from "@/features/authentication/pages/login-page";
 import { ProtectedRoute } from "@/features/authentication/components/protected-route";
 import { TeamPage } from "@/features/team-form/pages/team-page";
 
+import { AdminLoginPage } from "@/features/dashboard/pages/admin-login-page";
+import { AdminProtectedRoute } from "@/features/dashboard/components/admin-protected-route";
+
 function LandingPage() {
   const [isDark, setIsDark] = useState(false);
 
@@ -47,7 +50,9 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+
       <Route path="/login" element={<LoginPage />} />
+
       <Route
         path="/team"
         element={
@@ -56,6 +61,18 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+
+      <Route
+        path="/admin"
+        element={
+          <AdminProtectedRoute>
+            <div dir="rtl">داشبورد مدیریت UniScope</div>
+          </AdminProtectedRoute>
+        }
+      />
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
